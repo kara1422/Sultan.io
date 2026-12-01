@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SULTAN.exe | Birthday Protocol</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&family=Space+Mono:wght@400;700&display=swap');
+
+:root{
+  --gold:#ffd12f;
+  --bg:#08090c;
+  --panel:#111319;
+  --line:#2c2e36;
+  --muted:#9a9da8;
+  --white:#f6f6f3;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:radial-gradient(circle at 50% 0%,#242014 0%,#0b0c10 35%,#07080a 100%);
+  color:var(--white);
+  font-family:Vazirmatn,sans-serif;
+  min-height:100vh;
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.12;
+  background-image:
+  linear-gradient(rgba(255,209,47,.09) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,209,47,.09) 1px,transparent 1px);
+  background-size:35px 35px;
+}
+
+.shell{
+  width:min(920px,92%);
+  margin:auto;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:34px 0;
+  position:relative;
+}
+
+.screen{
+  display:none;
+  width:100%;
+  animation:in .35s ease;
+}
+
+.screen.active{display:block}
+
+@keyframes in{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.eyebrow{
+  font-family:"Space Mono",monospace;
+  color:var(--gold);
+  letter-spacing:2px;
+  font-size:12px;
+  direction:ltr;
+  text-align:center;
+}
+
+.hero{text-align:center;padding:36px 12px}
+
+.logo{
+  font:800 clamp(44px,11vw,86px)/1 "Space Mono",monospace;
+  color:var(--gold);
+  text-shadow:0 0 30px #ffd12f40;
+  direction:ltr;
+}
+
+.crown{
+  font-size:54px;
+  margin-bottom:16px;
+  filter:drop-shadow(0 0 15px #ffd12f50);
+}
+
+h1,h2{margin:15px 0;color:var(--white)}
+h1{font-size:clamp(24px,6vw,42px)}
+h2{font-size:clamp(23px,5vw,32px)}
+
+p{
+  line-height:2;
+  color:#d4d5da;
+  font-size:16px;
+}
+
+.card{
+  background:linear-gradient(145deg,#15171e,#0e1014);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:24px;
+  margin:15px 0;
+  box-shadow:0 14px 40px #0005;
+}
+
+.center{text-align:center}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border:1px solid var(--gold);
+  background:var(--gold);
+  color:#151515;
+  padding:13px 22px;
+  border-radius:12px;
+  font-family:inherit;
+  font-weight:800;
+  font-size:15px;
+  text-decoration:none;
+  cursor:pointer;
+  margin:8px 4px;
+  transition:.2s;
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 0 22px #ffd12f30;
+}
+
+.btn.secondary{
+  background:transparent;
+  color:var(--gold);
+  border-color:#6e5a1c;
+}
+
+.small{color:var(--muted);font-size:13px}
+
+.tag{
+  display:inline-block;
+  border:1px solid #63521b;
+  color:var(--gold);
+  border-radius:99px;
+  padding:5px 12px;
+  font-size:12px;
+  margin:4px;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:18px;
+}
+
+.stat{
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:15px;
+  background:#0c0d11;
+}
+
+.stat strong{
+  display:block;
+  color:var(--gold);
+  font:700 23px "Space Mono",monospace;
+  direction:ltr;
+}
+
+.stat span{font-size:13px;color:var(--muted)}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:13px;
+}
+
+.mini{
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:17px;
+  background:#0d0f13;
+}
+
+.mini h3{color:var(--gold);margin:0 0 8px}
+
+.terminal{
+  background:#050607;
+  border:1px solid #393b42;
+  border-radius:15px;
+  padding:17px;
+  font-family:"Space Mono",monospace;
+  direction:ltr;
+  text-align:left;
+  color:#c7c9cd;
+  min-height:190px;
+}
+
+.terminal .prompt{color:var(--gold)}
+
+.terminal button{
+  font-family:inherit;
+  background:#17191e;
+  color:#f0f0f0;
+  border:1px solid #363943;
+  padding:8px 10px;
+  border-radius:7px;
+  margin:5px;
+  cursor:pointer;
+}
+
+.terminal-output{
+  color:#d8d8d8;
+  white-space:pre-wrap;
+  min-height:44px;
+  margin-top:12px;
+}
+
+input{
+  width:min(340px,100%);
+  padding:13px;
+  border-radius:10px;
+  border:1px solid #4b4d55;
+  background:#090a0d;
+  color:white;
+  font:inherit;
+  text-align:center;
+  margin:10px 0;
+}
+
+.locked{max-width:540px;margin:auto;text-align:center}
+
+.secret{
+  display:none;
+  border:1px solid var(--gold);
+  background:#1b170b;
+  border-radius:16px;
+  padding:22px;
+  margin-top:18px;
+}
+
+.secret.show{display:block;animation:in .5s}
+
+.nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-top:28px;
+  border-top:1px solid var(--line);
+  padding-top:18px;
+}
+
+.nav .btn{min-width:110px}
+
+.pagecount{
+  color:var(--muted);
+  font:12px "Space Mono",monospace;
+  direction:ltr;
+}
+
+.birthday{font-size:17px;line-height:2.3}
+
+.confetti{
+  position:fixed;
+  top:-20px;
+  width:9px;
+  height:12px;
+  background:var(--gold);
+  z-index:20;
+  animation:fall 2.4s linear forwards;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(600deg);opacity:0}
+}
+
+@media(max-width:520px){
+  .card{padding:18px}
+  .nav .btn{padding:10px 14px;min-width:95px}
+  .stats{gap:8px}
+}
+
+.music-player{
+  margin-top:25px;
+  padding:20px;
+  border:1px solid #66521b;
+  border-radius:18px;
+  background:linear-gradient(145deg,#211b0d,#111217);
+  text-align:center;
+}
+
+.music-icon{
+  font-size:35px;
+  margin-bottom:10px;
+}
+
+.music-info strong{
+  display:block;
+  color:#ffd12f;
+  font-size:17px;
+  margin-bottom:15px;
+  direction:ltr;
+}
+
+.music-player audio{
+  width:100%;
+  max-width:400px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="shell">
+
+<!-- صفحه اول -->
+<section class="screen active" id="home">
+
+<div class="hero">
+
+<div class="crown">👑</div>
+
+<div class="eyebrow">
+BIRTHDAY PROTOCOL // 04.12
+</div>
+
+<div class="logo">SULTAN.exe</div>
+
+<h1>یک پروژه‌ی ویژه برای یک آدم ویژه</h1>
+
+<p>
+یه فایل معمولی نیست…
+یه مأموریت محرمانه‌ست که فقط برای سلطان طراحی شده.
+</p>
+
+<div style="margin:22px 0">
+<span class="tag">SYSTEM ONLINE</span>
+<span class="tag">SHINOBI MODE</span>
+<span class="tag">CREATIVE MIND</span>
+</div>
+
+<button class="btn" onclick="go('profile')">
+شروع پروژه ↗
+</button>
+
+<p class="small">
+برای ورود به مراحل پروژه، روی شروع کلیک کن.
+</p>
+
+</div>
+</section>
+
+
+<!-- صفحه دوم -->
+<section class="screen" id="profile">
+
+<div class="eyebrow">01 / SUBJECT IDENTIFIED</div>
+
+<div class="card center">
+
+<div style="font-size:42px">⚡ 🥷</div>
+
+<h2>پرونده‌ی سلطان</h2>
+
+<p>
+یه آدم که فقط کد نمی‌نویسه؛
+ایده‌هاشو تبدیل به چیزی می‌کنه که می‌شه دید،
+لمس کرد و ازش لذت برد.
+</p>
+
+<div class="stats">
+
+<div class="stat">
+<strong>CODE</strong>
+<span>حل مسئله و ساختن</span>
+</div>
+
+<div class="stat">
+<strong>DESIGN</strong>
+<span>ذوق و خلاقیت بصری</span>
+</div>
+
+<div class="stat">
+<strong>SHINOBI</strong>
+<span>پشتکار و مسیر خودش</span>
+</div>
+
+<div class="stat">
+<strong>LEGEND</strong>
+<span>نسخه‌ی خاص و تکرارنشدنی</span>
+</div>
+
+</div>
+
+<p class="center">
+<span class="tag">PROGRAMMER</span>
+<span class="tag">GRAPHIC DESIGNER</span>
+<span class="tag">NARUTO FAN</span>
+</p>
+
+<nav class="nav">
+<button class="btn secondary" onclick="go('home')">← قبلی</button>
+<span class="pagecount">02 / 06</span>
+<button class="btn" onclick="go('modes')">ادامه →</button>
+</nav>
+
+</section>
+
+
+<!-- صفحه سوم -->
+<section class="screen" id="modes">
+
+<div class="eyebrow">02 / MULTIPLE SKILLS DETECTED</div>
+
+<h2 class="center">سه مودِ سلطان</h2>
+
+<div class="cards">
+
+<div class="mini">
+<h3>💻 Developer Mode</h3>
+<p>
+وقتی یه ایده تبدیل می‌شه به کد،
+یه باگ شکست می‌خوره و یه چیز تازه از صفر ساخته می‌شه.
+</p>
+</div>
+
+<div class="mini">
+<h3>🎨 Creative Mode</h3>
+<p>
+وقتی رنگ، فرم و جزئیات کنار هم قرار می‌گیرن
+و نتیجه فقط یه طرح نیست؛ امضای خودشه.
+</p>
+</div>
+
+<div class="mini">
+<h3>🍥 Shinobi Spirit</h3>
+<p>
+مودِ ناروتو: ادامه دادن حتی وقتی مسیر سخت می‌شه،
+و جا نزدن وسط مأموریت.
+</p>
+</div>
+
+</div>
+
+<div class="card center">
+<p>ترکیب این سه‌تا؟</p>
+<h2 style="color:var(--gold)">یک سلطانِ چندکاره! 👑</h2>
+</div>
+
+<nav class="nav">
+<button class="btn secondary" onclick="go('profile')">← قبلی</button>
+<span class="pagecount">03 / 06</span>
+<button class="btn" onclick="go('terminal')">ادامه →</button>
+</nav>
+
+</section>
+
+
+<!-- صفحه چهارم -->
+<section class="screen" id="terminal">
+
+<div class="eyebrow">03 / TERMINAL ACCESS</div>
+
+<h2 class="center">ترمینال سلطان</h2>
+
+<p class="center">
+یکی از دستورها رو انتخاب کن و ببین سیستم چی می‌گه:
+</p>
+
+<div class="terminal">
+
+<div>
+<span class="prompt">sultan@birthday</span>:~$ select command
+</div>
+
+<div>
+
+<button onclick="terminal('about')">about</button>
+<button onclick="terminal('skills')">skills</button>
+<button onclick="terminal('birthday')">birthday</button>
+<button onclick="terminal('secret')">secret</button>
+<button onclick="terminal('clear')">clear</button>
+
+</div>
+
+<div class="terminal-output" id="terminalOut">
+Waiting for command...
+</div>
+
+</div>
+
+<div class="card center">
+<p>
+هر دستور یه گوشه از این پروژه رو روشن می‌کنه.
+ولی مأموریت اصلی هنوز مونده…
+</p>
+</div>
+
+<nav class="nav">
+<button class="btn secondary" onclick="go('modes')">← قبلی</button>
+<span class="pagecount">04 / 06</span>
+<button class="btn" onclick="go('birthday')">ادامه →</button>
+</nav>
+
+</section>
+
+
+<!-- صفحه پنجم -->
+<section class="screen" id="birthday">
+
+<div class="eyebrow">04 / MISSION: BIRTHDAY</div>
+
+<div class="card center">
+
+<div style="font-size:55px">🎂 💛</div>
+
+<h2>تولدت مبارک سلطان!</h2>
+
+<p class="birthday">
+
+
+<br>
+تولدت مبارک قلبم 👑💛
+
+<br><br>
+
+امروز روزیه که یکی از خاص‌ترین آدم‌ ها پا به دنیا گذاشت؛ آدمی که هم بلده با کدها چیزی بسازه، هم با هنر بهش روح بده و هم با شخصیت خودش یه جور خاص توی ذهن آدم‌ها جا بگیره.
+
+<br><br>
+
+امیدوارم سال جدید زندگیت پر از اتفاقایی باشه که مدت‌ها منتظرشون بودی، پروژه‌هایی که با ذوق شروعشون میکنی و به بهترین شکل به نتیجه میرسن، رویاهایی که یکی‌یکی از حالت wish به reality تبدیل میشن و روزهایی که دلت میخواد بارها و بارها تکرار بشن.
+
+<br><br>
+
+امیدوارم هیچوقت چاکرای خنده و حال خوبت تموم نشه، هیچ باگی نتونه آرامشتو به هم بریزه و توی داستان زندگی خودت همیشه نقش شخصیت اصلی رو داشته باشی، نه یه کاراکتر فرعی💛👊🏻
+
+<br><br>
+
+خلاصه که سلطان، امیدوارم دنیا همیشه باهات مهربون تر باشه، دلت به چیزای قشنگ خوش بشه و هرچی لایقشی، حتی بیشتر از چیزی که تصور می‌کنی، نصیبت بشه.🫡
+
+<br><br>
+
+تولدت مبارک کانکا ، امیدوارم نسخه‌ی جدید زندگیت Legendary باشه. 🎂👑
+
+</p>
+
+</div>
+
+<nav class="nav">
+<button class="btn secondary" onclick="go('terminal')">← قبلی</button>
+<span class="pagecount">05 / 06</span>
+<button class="btn" onclick="go('secret')">فایل محرمانه 🔒</button>
+</nav>
+
+</section>
+
+
+<!-- صفحه ششم -->
+<section class="screen" id="secret">
+
+<div class="eyebrow">05 / RESTRICTED FILE</div>
+
+<div class="card locked">
+
+<div style="font-size:50px">🔐</div>
+
+<h2>فایل محرمانه</h2>
+
+<p>
+این فایل رمزگذاری شده.
+برای دسترسی، رمز مأموریت رو وارد کن.
+</p>
+
+<label for="password">ENTER PASSWORD</label>
+
+<br>
+
+<input
+id="password"
+type="password"
+placeholder="رمز رو وارد کن..."
+autocomplete="off"
+>
+
+<br>
+
+<button class="btn" onclick="unlock()">
+باز کردن فایل
+</button>
+
+<p id="error" style="color:#ff6666;display:none">
+❌ رمز اشتباهه! دوباره امتحان کن.
+</p>
+
+<div class="secret" id="secretMessage">
+
+<h2>🔓 ACCESS GRANTED</h2>
+
+<p>
+خب سلطان…
+این آخرین فایل پروژه‌ست،
+ولی امیدوارم شروع یه سال پر از اتفاقای خوب باشه. 💛
+
+<br><br>
+
+همیشه بدرخش، بساز، خلق کن
+و یادت نره که دنیا به نسخه‌ی خودت نیاز داره.
+</p>
+
+<div style="font-size:30px">
+👑🍥✨
+
+
+<div class="music-player">
+
+  <div class="music-icon">🎵</div>
+
+  <div class="music-info">
+    <strong>senin için dustummm 💛</strong>
+  </div>
+
+  <audio id="birthdaySong" controls preload="metadata">
+    <source src="Dustum.mp3" type="audio/mpeg">
+  
+
+</div>
+
+
+</div>
+</div>
+
+</div>
+
+</div>
+
+<nav class="nav">
+<button class="btn secondary" onclick="go('birthday')">← قبلی</button>
+<span class="pagecount">06 / 06</span>
+<button class="btn secondary" onclick="go('home')">بازگشت به ابتدا ↻</button>
+</nav>
+
+</section>
+
+</div>
+
+
+<script>
+
+// مدیریت رفتن به صفحات مختلف
+const ids=['home','profile','modes','terminal','birthday','secret'];
+
+function go(id){
+  if(!ids.includes(id)) return;
+  location.hash=id;
+  show(id);
+}
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>{
+    s.classList.remove('active');
+  });
+
+  let target=document.getElementById(id);
+
+  if(target){
+    target.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+}
+
+window.addEventListener('hashchange',()=>{
+  show(location.hash.slice(1)||'home');
+});
+
+if(location.hash && ids.includes(location.hash.slice(1))){
+  show(location.hash.slice(1));
+}
+
+
+// دستورات ترمینال
+function terminal(cmd){
+
+  const out=document.getElementById('terminalOut');
+
+  const msgs={
+    about:'// Sultan: a rare combination of logic, creativity and personality.',
+    skills:'[OK] Coding: unlocked | Design: unlocked | Creativity: unlimited',
+    birthday:'🎂 New level unlocked! Happy Birthday, Sultan!',
+    secret:'🔒 Secret file detected. Finish the mission to access it.',
+    clear:''
+  };
+
+  out.textContent=msgs[cmd]||'Unknown command.';
+}
+
+
+// بررسی رمز
+function unlock(){
+
+  const val=document
+    .getElementById('password')
+    .value
+    .trim()
+    .toLowerCase();
+
+  if(val==='ناروتو'||val==='naruto'){
+
+    document.getElementById('error').style.display='none';
+
+    document
+      .getElementById('secretMessage')
+      .classList.add('show');
+
+    confetti();
+
+  }else{
+
+    document.getElementById('error').style.display='block';
+
+    document
+      .getElementById('secretMessage')
+      .classList.remove('show');
+
+  }
+
+}
+
+
+// Enter هم رمز را بررسی کند
+document.getElementById('password').addEventListener('keydown',e=>{
+  if(e.key==='Enter') unlock();
+});
+
+
+// افکت کاغذ رنگی
+function confetti(){
+
+  for(let i=0;i<70;i++){
+
+    let c=document.createElement('i');
+
+    c.className='confetti';
+
+    c.style.left=Math.random()*100+'vw';
+
+    c.style.animationDelay=Math.random()*0.8+'s';
+
+    c.style.background=[
+      '#ffd12f',
+      '#fff',
+      '#ffb900',
+      '#f58b22'
+    ][Math.floor(Math.random()*4)];
+
+    document.body.appendChild(c);
+
+    setTimeout(()=>{
+      c.remove();
+    },3200);
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
