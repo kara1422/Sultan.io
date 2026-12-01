@@ -675,22 +675,22 @@ function go(id){
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>{
     s.classList.remove('active');
+    s.style.display = 'none';
   });
 
-  let target=document.getElementById(id);
+  let target = document.getElementById(id);
 
   if(target){
     target.classList.add('active');
+    target.style.display = 'block';
     window.scrollTo({top:0,behavior:'smooth'});
   }
 }
 
-window.addEventListener('hashchange',()=>{
-  show(location.hash.slice(1)||'home');
-});
-
 if(location.hash && ids.includes(location.hash.slice(1))){
   show(location.hash.slice(1));
+}else{
+  show('home');
 }
 
 
