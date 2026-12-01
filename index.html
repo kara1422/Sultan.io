@@ -316,6 +316,14 @@ input{
   max-width:300px;
   margin:0 auto;
 }
+  /* FORCE SINGLE SCREEN */
+.screen:not(.active){
+  display:none !important;
+}
+
+.screen.active{
+  display:block !important;
+}
 </style>
 </head>
 
