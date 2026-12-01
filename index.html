@@ -286,8 +286,10 @@ input{
 }
 
 .music-player{
-  margin-top:25px;
-  padding:20px;
+  width:100%;
+  max-width:340px;
+  margin:25px auto 0;
+  padding:18px 12px;
   border:1px solid #66521b;
   border-radius:18px;
   background:linear-gradient(145deg,#211b0d,#111217);
@@ -295,21 +297,24 @@ input{
 }
 
 .music-icon{
-  font-size:35px;
+  font-size:32px;
   margin-bottom:10px;
 }
 
 .music-info strong{
   display:block;
   color:#ffd12f;
-  font-size:17px;
+  font-size:16px;
   margin-bottom:15px;
   direction:ltr;
+  text-align:center;
 }
 
 .music-player audio{
+  display:block;
   width:100%;
-  max-width:400px;
+  max-width:300px;
+  margin:0 auto;
 }
 </style>
 </head>
@@ -597,41 +602,40 @@ autocomplete="off"
 ❌ رمز اشتباهه! دوباره امتحان کن.
 </p>
 
-<div class="secret" id="secretMessage">
+  <div class="secret" id="secretMessage">
 
-<h2>🔓 ACCESS GRANTED</h2>
+  <h2>🔓 ACCESS GRANTED</h2>
 
-<p>
-خب سلطان…
-این آخرین فایل پروژه‌ست،
-ولی امیدوارم شروع یه سال پر از اتفاقای خوب باشه. 💛
+  <p>
+    خب سلطان…
+    این آخرین فایل پروژه‌ست،
+    ولی امیدوارم شروع یه سال پر از اتفاقای خوب باشه. 💛
 
-<br><br>
+    <br><br>
 
-همیشه بدرخش، بساز، خلق کن
-و یادت نره که دنیا به نسخه‌ی خودت نیاز داره.
-</p>
+    همیشه بدرخش، بساز، خلق کن
+    و یادت نره که دنیا به نسخه‌ی خودت نیاز داره.
+  </p>
 
-<div style="font-size:30px">
-👑🍥✨
-
-
-<div class="music-player">
-
-  <div class="music-icon">🎵</div>
-
-  <div class="music-info">
-    <strong>senin için dustummm 💛</strong>
+  <div style="font-size:30px; margin:15px 0;">
+    👑🍥✨
   </div>
 
-  <audio id="birthdaySong" controls preload="metadata">
-    <source src="Dustum.mp3" type="audio/mpeg">
-  
+  <div class="music-player">
 
-</div>
+    <div class="music-icon">🎵</div>
 
+    <div class="music-info">
+      <strong>senin için dustummm 💛</strong>
+    </div>
 
-</div>
+    <audio id="birthdaySong" controls preload="metadata">
+      <source src="Dustum.mp3" type="audio/mpeg">
+      مرورگر شما از پخش آهنگ پشتیبانی نمی‌کند.
+    </audio>
+
+  </div>
+
 </div>
 
 </div>
